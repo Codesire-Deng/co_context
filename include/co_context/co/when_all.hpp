@@ -32,7 +32,7 @@ struct all_meta_base {
         bool need_wakeup;
         if constexpr (is_thread_safe) {
             need_wakeup =
-                (as_atomic(wait_num).fetch_sub(1, std::memory_order_relaxed)
+                (as_atomic(wait_num).fetch_sub(1, std::memory_order_acq_rel)
                  == 1);
         } else {
             need_wakeup = (--wait_num == 0);
